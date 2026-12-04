@@ -162,137 +162,208 @@
         </div>
     </section>
 
-    <!-- Minimal Footer -->
-Use code with caution.
-© 2026 AIccelerate. Practical Revenue & Customer Operations.
-const ctx = document.getElementById('velocityChart').getContext('2d');
-const weeks = ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5', 'Wk 6', 'Wk 7', 'Wk 8', 'Wk 9', 'Wk 10', 'Wk 11', 'Wk 12'];
-// 12-week cumulative arrays ($K)
-const topPerformerData =;
-const currentPerformerData =;
-const closedSalesBenchmark =;
-let salesGoal = 300; // $300K quarterly sales goal -> $1,000K pipeline (3.33x coverage)
-let activeView = 'both';
-function buildTargetCurve(pipelineGoal) {
-return weeks.map((_, index) => Math.round((pipelineGoal / 12) * (index + 1)));
-}
-const velocityChart = new Chart(ctx, {
-type: 'line',
-data: {
-labels: weeks,
-datasets: [
-{
-label: 'Weekly True North Target ($1M Pipeline)',
-data: buildTargetCurve(1000),
-borderColor: '#64748b',
-backgroundColor: 'transparent',
-borderWidth: 2,
-borderDash:,
-pointRadius: 3,
-pointBackgroundColor: '#64748b',
-tension: 0
-},
-{
-label: 'Top Performer Pipeline ($1,000K)',
-data: topPerformerData,
-borderColor: '#10b981',
-backgroundColor: 'rgba(16, 185, 129, 0.08)',
-borderWidth: 3,
-pointBackgroundColor: '#10b981',
-pointBorderColor: '#ffffff',
-pointBorderWidth: 2,
-pointRadius: 4,
-fill: false,
-tension: 0.25
-},
-{
-label: 'Current Performer Pipeline ($500K)',
-data: currentPerformerData,
-borderColor: '#f59e0b',
-backgroundColor: 'rgba(245, 158, 11, 0.10)',
-borderWidth: 3,
-pointBackgroundColor: '#f59e0b',
-pointBorderColor: '#ffffff',
-pointBorderWidth: 2,
-pointRadius: 4,
-fill: true,
-tension: 0.25
-},
-{
-label: 'Closed-Won Sales Target ($300K)',
-data: closedSalesBenchmark,
-borderColor: '#2563eb',
-backgroundColor: 'transparent',
-borderWidth: 2,
-pointRadius: 3,
-pointBackgroundColor: '#2563eb',
-fill: false,
-tension: 0.2
-}
-]
-},
-options: {
-responsive: true,
-maintainAspectRatio: false,
-interaction: {
-mode: 'index',
-intersect: false
-},
-plugins: {
-legend: {
-position: 'top',
-align: 'start',
-labels: {
-usePointStyle: true,
-boxWidth: 8,
-color: '#334155',
-font: { size: 12, weight: '500' }
-}
-},
-tooltip: {
-backgroundColor: '#0f172a',
-titleColor: '#ffffff',
-bodyColor: '#e2e8f0',
-padding: 12,
-cornerRadius: 8,
-callbacks: {
-label: function(context) {
-return context.dataset.label + ': $' + context.parsed.y.toLocaleString() + 'K';
-}
-}
-}
-},
-scales: {
-x: {
-title: {
-display: true,
-text: '12-Week Quarter Timeline',
-color: '#64748b',
-font: { size: 12, weight: '600' }
-},
-grid: { display: false },
-ticks: { color: '#64748b' }
-},
-y: {
-beginAtZero: true,
-title: {
-display: true,
-text: 'Cumulative Value ($K)',
-color: '#64748b',
-font: { size: 12, weight: '600' }
-},
-grid: { color: '#f1f5f9' },
-ticks: {
-color: '#64748b',
-callback: function(value) {
-return '$' + value + 'K';
-}
-}
-}
-}
-}
-});
-function updateChartAndStats() {
+<!-- Minimal Footer -->
+    <footer class="border-t border-slate-100 py-12 text-center text-xs text-slate-400">
+        <p>&copy; 2026 AIccelerate. Practical Revenue & Customer Operations.</p>
+    </footer>
+
+    <script>
+        const ctx = document.getElementById('velocityChart').getContext('2d');
+        const weeks = Array.of('Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5', 'Wk 6', 'Wk 7', 'Wk 8', 'Wk 9', 'Wk 10', 'Wk 11', 'Wk 12');
+
+        const topPerformerData = Array.of(85, 175, 260, 345, 430, 520, 600, 685, 765, 845, 925, 1000);
+        const currentPerformerData = Array.of(75, 140, 195, 240, 280, 315, 345, 380, 410, 440, 470, 500);
+        const closedSalesBenchmark = Array.of(25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300);
+        const dashStyle = Array.of(6, 6);
+
+        let salesGoal = 300;
+        let activeView = 'both';
+
+        function buildTargetCurve(pipelineGoal) {
+            return weeks.map(function(_, index) {
+                return Math.round((pipelineGoal / 12) * (index + 1));
+            });
+        }
+
+        const velocityChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: weeks,
+                datasets: Array.of(
+                    {
+                        label: 'Weekly True North Target ($1,000K Pipeline)',
+                        data: buildTargetCurve(1000),
+                        borderColor: '#64748b',
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        borderDash: dashStyle,
+                        pointRadius: 3,
+                        pointBackgroundColor: '#64748b',
+                        tension: 0
+                    },
+                    {
+                        label: 'Top Performer Pipeline ($1,000K)',
+                        data: topPerformerData,
+                        borderColor: '#10b981',
+                        backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#10b981',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        fill: false,
+                        tension: 0.25
+                    },
+                    {
+                        label: 'Current Performer Pipeline ($500K)',
+                        data: currentPerformerData,
+                        borderColor: '#f59e0b',
+                        backgroundColor: 'rgba(245, 158, 11, 0.10)',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#f59e0b',
+                        pointBorderColor: '#ffffff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        fill: true,
+                        tension: 0.25
+                    },
+                    {
+                        label: 'Closed-Won Sales Target ($300K)',
+                        data: closedSalesBenchmark,
+                        borderColor: '#2563eb',
+                        backgroundColor: 'transparent',
+                        borderWidth: 2,
+                        pointRadius: 3,
+                        pointBackgroundColor: '#2563eb',
+                        fill: false,
+                        tension: 0.2
+                    }
+                )
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'start',
+                        labels: {
+                            usePointStyle: true,
+                            boxWidth: 8,
+                            color: '#334155',
+                            font: { size: 12, weight: '500' }
+                        }
+                    },
+                    tooltip: {
+                        backgroundColor: '#0f172a',
+                        titleColor: '#ffffff',
+                        bodyColor: '#e2e8f0',
+                        padding: 12,
+                        cornerRadius: 8,
+                        callbacks: {
+                            label: function(context) {
+                                return context.dataset.label + ': $' + context.parsed.y.toLocaleString() + 'K';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: '12-Week Quarter Timeline',
+                            color: '#64748b',
+                            font: { size: 12, weight: '600' }
+                        },
+                        grid: { display: false },
+                        ticks: { color: '#64748b' }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Cumulative Value ($K)',
+                            color: '#64748b',
+                            font: { size: 12, weight: '600' }
+                        },
+                        grid: { color: '#f1f5f9' },
+                        ticks: {
+                            color: '#64748b',
+                            callback: function(value) {
+                                return '$' + value + 'K';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        function updateChartAndStats() {
+            const requiredPipeline = Math.round((salesGoal / 300) * 1000);
+            const weeklyPace = (requiredPipeline / 12).toFixed(1);
+            const targetCurve = buildTargetCurve(requiredPipeline);
+            const salesCurve = weeks.map(function(_, i) {
+                return Math.round((salesGoal / 12) * (i + 1));
+            });
+
+            velocityChart.data.datasets.at(0).data = targetCurve;
+            velocityChart.data.datasets.at(0).label = 'Weekly True North Target ($' + requiredPipeline.toLocaleString() + 'K Pipeline)';
+            velocityChart.data.datasets.at(3).data = salesCurve;
+            velocityChart.data.datasets.at(3).label = 'Closed-Won Sales Target ($' + salesGoal.toLocaleString() + 'K)';
+
+            velocityChart.data.datasets.at(1).hidden = (activeView === 'current');
+            velocityChart.data.datasets.at(2).hidden = (activeView === 'top');
+
+            velocityChart.update();
+
+            document.getElementById('salesGoalDisplay').textContent = '$' + salesGoal.toLocaleString() + 'K Sales';
+            document.getElementById('pipelineTargetDisplay').textContent = '$' + requiredPipeline.toLocaleString() + 'K';
+            document.getElementById('weeklyPaceDisplay').textContent = '~$' + weeklyPace + 'K / wk';
+
+            const currentEnding = 500;
+            const gap = currentEnding - requiredPipeline;
+            const gapEl = document.getElementById('gapDisplay');
+            if (gap >= 0) {
+                gapEl.textContent = '+$' + gap.toLocaleString() + 'K';
+                gapEl.className = 'text-2xl font-bold text-emerald-600';
+            } else {
+                gapEl.textContent = '-$' + Math.abs(gap).toLocaleString() + 'K';
+                gapEl.className = 'text-2xl font-bold text-amber-600';
+            }
+
+            const projectedSales = Math.round(currentEnding * 0.30);
+            document.getElementById('projectedSalesDisplay').textContent = '(~$' + projectedSales + 'K projected sales at 30% win rate)';
+        }
+
+        function setView(view) {
+            activeView = view;
+            document.querySelectorAll('.view-btn').forEach(function(btn) {
+                btn.className = 'view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+            });
+            document.getElementById('btn-' + view).className = 'view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white';
+
+            const badge = document.getElementById('insightBadge');
+            const text = document.getElementById('insightText');
+
+            if (view === 'top') {
+                badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 whitespace-nowrap mt-0.5';
+                badge.textContent = 'Top Performer';
+                text.innerHTML = '<strong class="text-slate-900">Self-Managing to $1M Pipeline:</strong> With weekly True North visibility, top reps pace ~$83.3K/week in new qualified pipeline—reliably converting 30% into $300K in closed-won revenue without manager hand-holding.';
+            } else if (view === 'current') {
+                badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 whitespace-nowrap mt-0.5';
+                badge.textContent = 'Current Performer';
+                text.innerHTML = '<strong class="text-slate-900">The Hidden $500K Pipeline Deficit:</strong> Finishing at $500K pipeline instead of $1M cuts closed revenue in half ($150K vs. $300K). Automated weekly Slack nudges flag this gap in Week 3 instead of Week 12.';
+            } else {
+                badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 whitespace-nowrap mt-0.5';
+                badge.textContent = 'Why Weekly Matters';
+                text.innerHTML = '<strong class="text-slate-900">Spotting the $500K Gap Early:</strong> By Week 4, the Current Performer falls behind the dashed True North line. Automated n8n workflows give player-coach managers instant visibility without expensive BI software or manual spreadsheet audits.';
+            }
+
+            updateChartAndStats();
 // Maintain 3.33x pipeline-to-sales ratio ($300K sales -> $1,000K pipeline)
 const requiredPipeline = Math.round((salesGoal / 300) * 1000);
 const weeklyPace = (requiredPipeline / 12).toFixed(1);
