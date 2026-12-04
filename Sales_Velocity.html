@@ -4,423 +4,432 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AIccelerate | 12-Week Sales Velocity & True North</title>
-    <script src="https://tailwindcss.com"></script>
-    <script src="https://jsdelivr.net"></script>
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
             background-color: #ffffff;
             color: #0f172a;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
         }
-        input[type="range"] {
-            accent-color: #2563eb;
+        nav {
+            border-bottom: 1px solid #f1f5f9;
+            background: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        .nav-inner {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 20px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .brand {
+            font-size: 20px;
+            font-weight: 700;
+            text-decoration: none;
+            color: #0f172a;
+        }
+        .brand span { color: #2563eb; }
+        .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 500; }
+        .nav-links a { text-decoration: none; color: #475569; }
+        .nav-links a.active { color: #2563eb; font-weight: 600; }
+        .nav-links a.cta {
+            background: #0f172a;
+            color: #ffffff;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+        header {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 64px 24px 48px;
+            text-align: center;
+        }
+        .eyebrow {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #2563eb;
+            margin-bottom: 14px;
+        }
+        h1 {
+            font-size: 38px;
+            font-weight: 700;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+        header p { font-size: 18px; color: #64748b; }
+        main { max-width: 1024px; margin: 0 auto; padding: 0 24px 80px; }
+        .dashboard-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 32px;
+        }
+        .controls-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 24px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .controls-top h2 { font-size: 18px; font-weight: 600; }
+        .controls-top p { font-size: 14px; color: #64748b; margin-top: 4px; }
+        .btn-group {
+            display: flex;
+            gap: 6px;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .view-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            cursor: pointer;
+        }
+        .view-btn.active { background: #2563eb; color: #ffffff; }
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+        .kpi-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .kpi-label {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #94a3b8;
+        }
+        .slider-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .slider-val { font-size: 14px; font-weight: 700; color: #2563eb; }
+        input[type="range"] { width: 100%; accent-color: #2563eb; cursor: pointer; }
+        .slider-bounds { display: flex; justify-content: space-between; font-size: 11px; color: #94a3b8; margin-top: 4px; }
+        .kpi-value-row { display: flex; align-items: baseline; gap: 10px; margin-top: 6px; }
+        .kpi-big { font-size: 26px; font-weight: 700; color: #0f172a; }
+        .badge-blue { font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: #eff6ff; color: #1d4ed8; }
+        .kpi-amber { font-size: 26px; font-weight: 700; color: #d97706; }
+        .kpi-emerald { font-size: 26px; font-weight: 700; color: #059669; }
+        .kpi-sub { font-size: 12px; color: #64748b; }
+        .chart-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 24px;
+        }
+        .legend-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+        }
+        .legend-item { display: flex; align-items: center; gap: 8px; }
+        .swatch { width: 14px; height: 4px; border-radius: 2px; }
+        .swatch-dashed { width: 14px; height: 0; border-top: 2px dashed #64748b; }
+        canvas { width: 100%; height: 340px; display: block; }
+        .insight-box {
+            margin-top: 20px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 14px;
+            color: #475569;
+        }
+        .insight-tag {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+        .bottleneck-section { max-width: 1024px; margin: 0 auto; padding: 0 24px 96px; }
+        .bottleneck-header { max-width: 640px; margin-bottom: 40px; }
+        .bottleneck-header h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+        .bottleneck-header p { color: #64748b; font-size: 15px; }
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+        .pillar-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 28px;
+        }
+        .pillar-num { font-size: 12px; font-weight: 700; color: #2563eb; text-transform: uppercase; margin-bottom: 10px; }
+        .pillar-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+        .pillar-card p { font-size: 14px; color: #64748b; }
+        footer {
+            border-top: 1px solid #f1f5f9;
+            padding: 40px 24px;
+            text-align: center;
+            font-size: 12px;
+            color: #94a3b8;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+<body>
 
-    <!-- Clean Minimal Navigation -->
-    <nav class="border-b border-slate-100 bg-white/95 backdrop-blur-sm sticky top-0 z-50">
-        <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
-            <a href="index.html" class="text-xl font-bold tracking-tight text-slate-900">
-                AI<span class="text-blue-600">ccelerate</span>
-            </a>
-            <div class="flex items-center space-x-8 text-sm font-medium text-slate-600">
-                <a href="index.html" class="hover:text-slate-900 transition">Home</a>
-                <a href="Sales_Velocity.html" class="text-blue-600 font-semibold">Sales Velocity</a>
-                <a href="index.html#contact" class="bg-slate-900 hover:bg-slate-800 text-white px-4 py-2 rounded-lg transition">
-                    Book an Audit
-                </a>
+    <nav>
+        <div class="nav-inner">
+            <a href="index.html" class="brand">AI<span>ccelerate</span></a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="Sales_Velocity.html" class="active">Sales Velocity</a>
+                <a href="index.html#contact" class="cta">Book an Audit</a>
             </div>
         </div>
     </nav>
 
-    <!-- Generous Whitespace Hero -->
-    <header class="max-w-4xl mx-auto px-6 pt-16 pb-12 text-center">
-        <p class="text-xs font-semibold tracking-widest text-blue-600 uppercase mb-4">
-            12-Week Quarter Visibility
-        </p>
-        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-6 leading-tight">
-            Self-Managing Sales Against a Weekly True North
-        </h1>
-        <p class="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
+    <header>
+        <div class="eyebrow">12-Week Quarter Visibility</div>
+        <h1>Self-Managing Sales Against a Weekly True North</h1>
+        <p>
             To hit <strong>$300K in quarterly closed sales</strong>, reps need <strong>$1M in qualified pipeline</strong> across 12 weeks. See how automated weekly tracking exposes gaps early—before the quarter is lost.
         </p>
     </header>
 
-    <!-- Interactive 12-Week X/Y Graph Section -->
-    <main class="max-w-5xl mx-auto px-6 pb-20">
-        <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-6 md:p-10">
-            
-            <!-- Dynamic Controls Bar -->
-            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-8 mb-8 border-b border-slate-200/80">
+    <main>
+        <div class="dashboard-box">
+            <div class="controls-top">
                 <div>
-                    <h2 class="text-lg font-semibold text-slate-900">12-Week Pipeline Trajectory ($1M Target vs. $300K Sales Goal)</h2>
-                    <p class="text-sm text-slate-500 mt-1">Toggle views or adjust the quarterly sales target to watch the weekly True North respond.</p>
+                    <h2>12-Week Pipeline Trajectory ($1M Target vs. $300K Sales Goal)</h2>
+                    <p>Toggle views or drag the slider to see how weekly True North targets adapt.</p>
                 </div>
-
-                <!-- View Toggle Buttons -->
-                <div class="flex flex-wrap gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
-                    <button onclick="setView('both')" id="btn-both" class="view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white">
-                        Compare Both Reps
-                    </button>
-                    <button onclick="setView('top')" id="btn-top" class="view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">
-                        Top Performer ($1M)
-                    </button>
-                    <button onclick="setView('current')" id="btn-current" class="view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">
-                        Current Performer ($500K)
-                    </button>
+                <div class="btn-group">
+                    <button type="button" id="btn-both" class="view-btn active" onclick="setView('both')">Compare Both Reps</button>
+                    <button type="button" id="btn-top" class="view-btn" onclick="setView('top')">Top Performer ($1M)</button>
+                    <button type="button" id="btn-current" class="view-btn" onclick="setView('current')">Current Performer ($500K)</button>
                 </div>
             </div>
 
-            <!-- Interactive Target Slider + Live KPI Readout -->
-            <div class="grid md:grid-cols-3 gap-6 mb-8">
-                <div class="bg-white p-5 rounded-xl border border-slate-200/70">
-                    <div class="flex justify-between items-center mb-2">
-                        <label for="salesGoalSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quarterly Sales Goal</label>
-                        <span id="salesGoalDisplay" class="text-sm font-bold text-blue-600">$300K Sales</span>
+            <div class="kpi-grid">
+                <div class="kpi-card">
+                    <div class="slider-row">
+                        <span class="kpi-label">Quarterly Sales Goal</span>
+                        <span id="salesGoalDisplay" class="slider-val">$300K Sales</span>
                     </div>
-                    <input type="range" id="salesGoalSlider" min="150" max="600" step="30" value="300" class="w-full cursor-pointer">
-                    <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                        <span>$150K Sales ($500K Pipe)</span>
-                        <span>$600K Sales ($2M Pipe)</span>
+                    <input type="range" id="salesGoalSlider" min="150" max="600" step="30" value="300" oninput="onSliderChange(this.value)">
+                    <div class="slider-bounds">
+                        <span>$150K ($500K Pipe)</span>
+                        <span>$600K ($2M Pipe)</span>
                     </div>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-slate-200/70 flex flex-col justify-center">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Required 12-Week Pipeline</span>
-                    <div class="flex items-baseline gap-2.5 mt-1">
-                        <span id="pipelineTargetDisplay" class="text-2xl font-bold text-slate-900">$1,000K</span>
-                        <span id="weeklyPaceDisplay" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">
-                            ~$83.3K / wk
-                        </span>
+                <div class="kpi-card">
+                    <div class="kpi-label">Required 12-Week Pipeline</div>
+                    <div class="kpi-value-row">
+                        <span id="pipelineTargetDisplay" class="kpi-big">$1,000K</span>
+                        <span id="weeklyPaceDisplay" class="badge-blue">~$83.3K / wk</span>
                     </div>
                 </div>
 
-                <div class="bg-white p-5 rounded-xl border border-slate-200/70 flex flex-col justify-center">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Current Performer Variance</span>
-                    <div class="flex items-baseline gap-2.5 mt-1">
-                        <span id="gapDisplay" class="text-2xl font-bold text-amber-600">-$500K</span>
-                        <span id="projectedSalesDisplay" class="text-xs font-medium text-slate-500">
-                            (~$150K projected sales)
-                        </span>
-                    </div>
-                </div>
-            </div>
+                <div class="kpi-card">
+                    <div class="kpi-label">Current Performer Variance</div>
+Use code with caution.
+-$500K
+(~$150K projected sales)
 
-            <!-- Clean X/Y Chart Container -->
-            <div class="bg-white p-6 rounded-xl border border-slate-200/70">
-                <div class="relative h-80 md:h-96 w-full">
-                    <canvas id="velocityChart"></canvas>
-                </div>
-            </div>
 
-            <!-- Automated Rep Nudge Callout -->
-            <div class="mt-6 bg-white border border-slate-200 rounded-xl p-5 flex items-start gap-4">
-                <span id="insightBadge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 whitespace-nowrap mt-0.5">
-                    Why Weekly Matters
-                </span>
-                <p id="insightText" class="text-sm text-slate-600 leading-relaxed">
-                    <strong class="text-slate-900">Spotting the $500K Gap Early:</strong> By Week 4, the Current Performer falls behind the dashed True North line. Without automated weekly tracking, leadership only sees the $150K revenue miss at Week 12—when it is too late to recover.
-                </p>
-            </div>
-        </div>
-    </main>
+ Weekly True North Target
+ Top Performer ($1,000K Pipe)
+ Current Performer ($500K Pipe)
+ Closed-Won Sales Target ($300K)
 
-    <!-- Why Sales Managers Can't Do This Manually (The 3 Realities) -->
-    <section class="max-w-5xl mx-auto px-6 pb-24">
-        <div class="max-w-2xl mb-12">
-            <p class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-2">The Management Bottleneck</p>
-            <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Why Weekly KPI Tracking Rarely Happens Today</h2>
-            <p class="text-slate-500 text-sm md:text-base mt-3 leading-relaxed">
-                Frontline sales leaders know weekly visibility drives quota attainment—but three structural barriers stand in the way:
-            </p>
-        </div>
 
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-slate-50/70 border border-slate-200/70 p-7 rounded-2xl">
-                <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-3">01 / Tech Stack Gap</div>
-                <h3 class="text-lg font-semibold text-slate-900 mb-2">No Expensive Enterprise BI</h3>
-                <p class="text-sm text-slate-500 leading-relaxed">
-                    Growing teams don't have six-figure RevOps platforms or dedicated analysts to build live pacing curves—leaving managers stuck with static Friday spreadsheets.
-                </p>
-            </div>
-            <div class="bg-slate-50/70 border border-slate-200/70 p-7 rounded-2xl">
-                <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-3">02 / Player-Coach Reality</div>
-                <h3 class="text-lg font-semibold text-slate-900 mb-2">Carrying Their Own Sales Bag</h3>
-                <p class="text-sm text-slate-500 leading-relaxed">
-                    Most sales managers are still closing their own deals and managing key accounts, leaving zero bandwidth to manually audit every rep's weekly pipeline creation.
-                </p>
-            </div>
-            <div class="bg-slate-50/70 border border-slate-200/70 p-7 rounded-2xl">
-                <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-3">03 / Solo Management Load</div>
-                <h3 class="text-lg font-semibold text-slate-900 mb-2">One Manager, Too Many Hours</h3>
-                <p class="text-sm text-slate-500 leading-relaxed">
-                    When one manager oversees the entire floor alone, manual coaching doesn't scale. Automated n8n workflows turn reps into self-managers against a clear weekly True North.
-                </p>
-            </div>
-        </div>
-    </section>
-
-<!-- Minimal Footer -->
-    <footer class="border-t border-slate-100 py-12 text-center text-xs text-slate-400">
-        <p>&copy; 2026 AIccelerate. Practical Revenue & Customer Operations.</p>
-    </footer>
-
-    <script>
-        const ctx = document.getElementById('velocityChart').getContext('2d');
-        const weeks = Array.of('Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5', 'Wk 6', 'Wk 7', 'Wk 8', 'Wk 9', 'Wk 10', 'Wk 11', 'Wk 12');
-
-        const topPerformerData = Array.of(85, 175, 260, 345, 430, 520, 600, 685, 765, 845, 925, 1000);
-        const currentPerformerData = Array.of(75, 140, 195, 240, 280, 315, 345, 380, 410, 440, 470, 500);
-        const closedSalesBenchmark = Array.of(25, 50, 75, 100, 125, 150, 175, 200, 225, 250, 275, 300);
-        const dashStyle = Array.of(6, 6);
-
-        let salesGoal = 300;
-        let activeView = 'both';
-
-        function buildTargetCurve(pipelineGoal) {
-            return weeks.map(function(_, index) {
-                return Math.round((pipelineGoal / 12) * (index + 1));
-            });
-        }
-
-        const velocityChart = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: weeks,
-                datasets: Array.of(
-                    {
-                        label: 'Weekly True North Target ($1,000K Pipeline)',
-                        data: buildTargetCurve(1000),
-                        borderColor: '#64748b',
-                        backgroundColor: 'transparent',
-                        borderWidth: 2,
-                        borderDash: dashStyle,
-                        pointRadius: 3,
-                        pointBackgroundColor: '#64748b',
-                        tension: 0
-                    },
-                    {
-                        label: 'Top Performer Pipeline ($1,000K)',
-                        data: topPerformerData,
-                        borderColor: '#10b981',
-                        backgroundColor: 'rgba(16, 185, 129, 0.08)',
-                        borderWidth: 3,
-                        pointBackgroundColor: '#10b981',
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                        fill: false,
-                        tension: 0.25
-                    },
-                    {
-                        label: 'Current Performer Pipeline ($500K)',
-                        data: currentPerformerData,
-                        borderColor: '#f59e0b',
-                        backgroundColor: 'rgba(245, 158, 11, 0.10)',
-                        borderWidth: 3,
-                        pointBackgroundColor: '#f59e0b',
-                        pointBorderColor: '#ffffff',
-                        pointBorderWidth: 2,
-                        pointRadius: 4,
-                        fill: true,
-                        tension: 0.25
-                    },
-                    {
-                        label: 'Closed-Won Sales Target ($300K)',
-                        data: closedSalesBenchmark,
-                        borderColor: '#2563eb',
-                        backgroundColor: 'transparent',
-                        borderWidth: 2,
-                        pointRadius: 3,
-                        pointBackgroundColor: '#2563eb',
-                        fill: false,
-                        tension: 0.2
-                    }
-                )
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                interaction: {
-                    mode: 'index',
-                    intersect: false
-                },
-                plugins: {
-                    legend: {
-                        position: 'top',
-                        align: 'start',
-                        labels: {
-                            usePointStyle: true,
-                            boxWidth: 8,
-                            color: '#334155',
-                            font: { size: 12, weight: '500' }
-                        }
-                    },
-                    tooltip: {
-                        backgroundColor: '#0f172a',
-                        titleColor: '#ffffff',
-                        bodyColor: '#e2e8f0',
-                        padding: 12,
-                        cornerRadius: 8,
-                        callbacks: {
-                            label: function(context) {
-                                return context.dataset.label + ': $' + context.parsed.y.toLocaleString() + 'K';
-                            }
-                        }
-                    }
-                },
-                scales: {
-                    x: {
-                        title: {
-                            display: true,
-                            text: '12-Week Quarter Timeline',
-                            color: '#64748b',
-                            font: { size: 12, weight: '600' }
-                        },
-                        grid: { display: false },
-                        ticks: { color: '#64748b' }
-                    },
-                    y: {
-                        beginAtZero: true,
-                        title: {
-                            display: true,
-                            text: 'Cumulative Value ($K)',
-                            color: '#64748b',
-                            font: { size: 12, weight: '600' }
-                        },
-                        grid: { color: '#f1f5f9' },
-                        ticks: {
-                            color: '#64748b',
-                            callback: function(value) {
-                                return '$' + value + 'K';
-                            }
-                        }
-                    }
-                }
-            }
-        });
-
-        function updateChartAndStats() {
-            const requiredPipeline = Math.round((salesGoal / 300) * 1000);
-            const weeklyPace = (requiredPipeline / 12).toFixed(1);
-            const targetCurve = buildTargetCurve(requiredPipeline);
-            const salesCurve = weeks.map(function(_, i) {
-                return Math.round((salesGoal / 12) * (i + 1));
-            });
-
-            velocityChart.data.datasets.at(0).data = targetCurve;
-            velocityChart.data.datasets.at(0).label = 'Weekly True North Target ($' + requiredPipeline.toLocaleString() + 'K Pipeline)';
-            velocityChart.data.datasets.at(3).data = salesCurve;
-            velocityChart.data.datasets.at(3).label = 'Closed-Won Sales Target ($' + salesGoal.toLocaleString() + 'K)';
-
-            velocityChart.data.datasets.at(1).hidden = (activeView === 'current');
-            velocityChart.data.datasets.at(2).hidden = (activeView === 'top');
-
-            velocityChart.update();
-
-            document.getElementById('salesGoalDisplay').textContent = '$' + salesGoal.toLocaleString() + 'K Sales';
-            document.getElementById('pipelineTargetDisplay').textContent = '$' + requiredPipeline.toLocaleString() + 'K';
-            document.getElementById('weeklyPaceDisplay').textContent = '~$' + weeklyPace + 'K / wk';
-
-            const currentEnding = 500;
-            const gap = currentEnding - requiredPipeline;
-            const gapEl = document.getElementById('gapDisplay');
-            if (gap >= 0) {
-                gapEl.textContent = '+$' + gap.toLocaleString() + 'K';
-                gapEl.className = 'text-2xl font-bold text-emerald-600';
-            } else {
-                gapEl.textContent = '-$' + Math.abs(gap).toLocaleString() + 'K';
-                gapEl.className = 'text-2xl font-bold text-amber-600';
-            }
-
-            const projectedSales = Math.round(currentEnding * 0.30);
-            document.getElementById('projectedSalesDisplay').textContent = '(~$' + projectedSales + 'K projected sales at 30% win rate)';
-        }
-
-        function setView(view) {
-            activeView = view;
-            document.querySelectorAll('.view-btn').forEach(function(btn) {
-                btn.className = 'view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
-            });
-            document.getElementById('btn-' + view).className = 'view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white';
-
-            const badge = document.getElementById('insightBadge');
-            const text = document.getElementById('insightText');
-
-            if (view === 'top') {
-                badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 whitespace-nowrap mt-0.5';
-                badge.textContent = 'Top Performer';
-                text.innerHTML = '<strong class="text-slate-900">Self-Managing to $1M Pipeline:</strong> With weekly True North visibility, top reps pace ~$83.3K/week in new qualified pipeline—reliably converting 30% into $300K in closed-won revenue without manager hand-holding.';
-            } else if (view === 'current') {
-                badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 whitespace-nowrap mt-0.5';
-                badge.textContent = 'Current Performer';
-                text.innerHTML = '<strong class="text-slate-900">The Hidden $500K Pipeline Deficit:</strong> Finishing at $500K pipeline instead of $1M cuts closed revenue in half ($150K vs. $300K). Automated weekly Slack nudges flag this gap in Week 3 instead of Week 12.';
-            } else {
-                badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 whitespace-nowrap mt-0.5';
-                badge.textContent = 'Why Weekly Matters';
-                text.innerHTML = '<strong class="text-slate-900">Spotting the $500K Gap Early:</strong> By Week 4, the Current Performer falls behind the dashed True North line. Automated n8n workflows give player-coach managers instant visibility without expensive BI software or manual spreadsheet audits.';
-            }
-
-            updateChartAndStats();
-// Maintain 3.33x pipeline-to-sales ratio ($300K sales -> $1,000K pipeline)
-const requiredPipeline = Math.round((salesGoal / 300) * 1000);
-const weeklyPace = (requiredPipeline / 12).toFixed(1);
-const targetCurve = buildTargetCurve(requiredPipeline);
-const salesCurve = weeks.map((_, i) => Math.round((salesGoal / 12) * (i + 1)));
-// Update dataset values and labels
-velocityChart.data.datasets[0].data = targetCurve;
-velocityChart.data.datasets[0].label = Weekly True North Target ($${requiredPipeline.toLocaleString()}K Pipeline);
-velocityChart.data.datasets[3].data = salesCurve;
-velocityChart.data.datasets[3].label = Closed-Won Sales Target ($${salesGoal.toLocaleString()}K);
-// Toggle visibility based on active button
-velocityChart.data.datasets[1].hidden = (activeView === 'current');
-velocityChart.data.datasets[2].hidden = (activeView === 'top');
-velocityChart.update();
-// Update KPI cards
-document.getElementById('salesGoalDisplay').textContent = $${salesGoal.toLocaleString()}K Sales;
-document.getElementById('pipelineTargetDisplay').textContent = $${requiredPipeline.toLocaleString()}K;
-document.getElementById('weeklyPaceDisplay').textContent = ~$${weeklyPace}K / wk;
-const currentEnding = 500;
-const gap = currentEnding - requiredPipeline;
-const gapEl = document.getElementById('gapDisplay');
-if (gap >= 0) {
-gapEl.textContent = +$${gap.toLocaleString()}K;
-gapEl.className = 'text-2xl font-bold text-emerald-600';
-} else {
-gapEl.textContent = -$${Math.abs(gap).toLocaleString()}K;
-gapEl.className = 'text-2xl font-bold text-amber-600';
+Why Weekly Matters
+By Week 4, the Current Performer falls behind the dashed True North line. Automated n8n workflows give player-coach managers instant visibility without expensive BI software or manual spreadsheet audits.
+The Management Bottleneck
+Why Weekly KPI Tracking Rarely Happens Today
+Frontline sales leaders know weekly visibility drives quota attainment—but three structural barriers stand in the way:
+01 / Tech Stack Gap
+No Expensive Enterprise BI
+Growing teams don't have six-figure RevOps platforms or dedicated analysts to build live pacing curves—leaving managers stuck with static Friday spreadsheets.
+02 / Player-Coach Reality
+Carrying Their Own Sales Bag
+Most sales managers are still closing their own deals and managing key accounts, leaving zero bandwidth to manually audit every rep's weekly pipeline creation.
+03 / Solo Management Load
+One Manager, Too Many Hours
+When one manager oversees the entire floor alone, manual coaching doesn't scale. Automated n8n workflows turn reps into self-managers against a clear weekly True North.
+© 2026 AIccelerate. Practical Revenue & Customer Operations.
+var salesGoal = 300;
+var activeView = 'both';
+var topPerformer = Array.of(85, 175, 260, 345, 430, 520, 600, 685, 765, 845, 925, 1000);
+var currentPerformer = Array.of(75, 140, 195, 240, 280, 315, 345, 380, 410, 440, 470, 500);
+function drawGraph() {
+var canvas = document.getElementById('velocityCanvas');
+var dpr = window.devicePixelRatio || 1;
+var rect = canvas.getBoundingClientRect();
+canvas.width = rect.width * dpr;
+canvas.height = 340 * dpr;
+var ctx = canvas.getContext('2d');
+ctx.scale(dpr, dpr);
+var width = rect.width;
+var height = 340;
+var padLeft = 64;
+var padRight = 24;
+var padTop = 20;
+var padBottom = 40;
+var plotW = width - padLeft - padRight;
+var plotH = height - padTop - padBottom;
+ctx.clearRect(0, 0, width, height);
+var requiredPipeline = Math.round((salesGoal / 300) * 1000);
+var maxY = Math.max(requiredPipeline, 1000);
+maxY = Math.ceil(maxY / 250) * 250;
+function getX(weekIdx) {
+return padLeft + (weekIdx / 11) * plotW;
 }
-const projectedSales = Math.round(currentEnding * 0.30);
-document.getElementById('projectedSalesDisplay').textContent = (~$${projectedSales}K projected sales at 30% win rate);
+function getY(val) {
+return padTop + plotH - (val / maxY) * plotH;
+}
+// Horizontal Y-axis gridlines & labels
+ctx.font = '12px -apple-system, sans-serif';
+ctx.textAlign = 'right';
+ctx.textBaseline = 'middle';
+var steps = 4;
+for (var s = 0; s <= steps; s++) {
+var val = Math.round((maxY / steps) * s);
+var y = getY(val);
+ctx.strokeStyle = '#f1f5f9';
+ctx.lineWidth = 1;
+ctx.beginPath();
+ctx.moveTo(padLeft, y);
+ctx.lineTo(width - padRight, y);
+ctx.stroke();
+ctx.fillStyle = '#64748b';
+ctx.fillText('$' + val + 'K', padLeft - 10, y);
+}
+// X-axis week labels
+ctx.textAlign = 'center';
+ctx.textBaseline = 'top';
+for (var w = 0; w < 12; w++) {
+var x = getX(w);
+ctx.fillStyle = '#64748b';
+ctx.fillText('Wk ' + (w + 1), x, height - padBottom + 12);
+}
+// Helper to draw a line series
+function plotLine(values, color, widthPx, dashed) {
+ctx.save();
+ctx.strokeStyle = color;
+ctx.lineWidth = widthPx;
+if (dashed) {
+ctx.setLineDash(Array.of(6, 6));
+}
+ctx.beginPath();
+for (var i = 0; i < 12; i++) {
+var px = getX(i);
+var py = getY(values.at(i));
+if (i === 0) ctx.moveTo(px, py);
+else ctx.lineTo(px, py);
+}
+ctx.stroke();
+ctx.restore();
+if (!dashed) {
+for (var j = 0; j < 12; j++) {
+ctx.fillStyle = color;
+ctx.beginPath();
+ctx.arc(getX(j), getY(values.at(j)), 4, 0, Math.PI * 2);
+ctx.fill();
+ctx.strokeStyle = '#ffffff';
+ctx.lineWidth = 1.5;
+ctx.stroke();
+}
+}
+}
+// Build True North & Sales Target series
+var trueNorthSeries = Array.of();
+var salesTargetSeries = Array.of();
+for (var k = 1; k <= 12; k++) {
+trueNorthSeries.push(Math.round((requiredPipeline / 12) * k));
+salesTargetSeries.push(Math.round((salesGoal / 12) * k));
+}
+// Plot lines
+plotLine(trueNorthSeries, '#64748b', 2, true);
+plotLine(salesTargetSeries, '#2563eb', 2.5, false);
+if (activeView === 'both' || activeView === 'top') {
+plotLine(topPerformer, '#10b981', 3, false);
+}
+if (activeView === 'both' || activeView === 'current') {
+plotLine(currentPerformer, '#f59e0b', 3, false);
+}
+}
+function updateUI() {
+var requiredPipeline = Math.round((salesGoal / 300) * 1000);
+var weeklyPace = (requiredPipeline / 12).toFixed(1);
+document.getElementById('salesGoalDisplay').textContent = '$' + salesGoal.toLocaleString() + 'K Sales';
+document.getElementById('pipelineTargetDisplay').textContent = '$' + requiredPipeline.toLocaleString() + 'K';
+document.getElementById('weeklyPaceDisplay').textContent = '~$' + weeklyPace + 'K / wk';
+var gap = 500 - requiredPipeline;
+var gapEl = document.getElementById('gapDisplay');
+if (gap >= 0) {
+gapEl.textContent = '+$' + gap.toLocaleString() + 'K';
+gapEl.className = 'kpi-emerald';
+} else {
+gapEl.textContent = '-$' + Math.abs(gap).toLocaleString() + 'K';
+gapEl.className = 'kpi-amber';
+}
+document.getElementById('projectedSalesDisplay').textContent = '(~$150K projected sales at 30% win rate)';
+drawGraph();
+}
+function onSliderChange(val) {
+salesGoal = parseInt(val, 10);
+updateUI();
 }
 function setView(view) {
 activeView = view;
-document.querySelectorAll('.view-btn').forEach(btn => {
-btn.className = 'view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
-});
-document.getElementById('btn-' + view).className = 'view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white';
-const badge = document.getElementById('insightBadge');
-const text = document.getElementById('insightText');
+document.getElementById('btn-both').className = (view === 'both') ? 'view-btn active' : 'view-btn';
+document.getElementById('btn-top').className = (view === 'top') ? 'view-btn active' : 'view-btn';
+document.getElementById('btn-current').className = (view === 'current') ? 'view-btn active' : 'view-btn';
+var badge = document.getElementById('insightBadge');
+var text = document.getElementById('insightText');
 if (view === 'top') {
-badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 whitespace-nowrap mt-0.5';
+badge.style.background = '#ecfdf5';
+badge.style.color = '#047857';
 badge.textContent = 'Top Performer';
 text.innerHTML = 'Self-Managing to $1M Pipeline: With weekly True North visibility, top reps pace ~$83.3K/week in new qualified pipeline—reliably converting 30% into $300K in closed-won revenue without manager hand-holding.';
 } else if (view === 'current') {
-badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 whitespace-nowrap mt-0.5';
+badge.style.background = '#fffbeb';
+badge.style.color = '#b45309';
 badge.textContent = 'Current Performer';
 text.innerHTML = 'The Hidden $500K Pipeline Deficit: Finishing at $500K pipeline instead of $1M cuts closed revenue in half ($150K vs. $300K). Automated weekly Slack nudges flag this gap in Week 3 instead of Week 12.';
 } else {
-badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 whitespace-nowrap mt-0.5';
+badge.style.background = '#eff6ff';
+badge.style.color = '#1d4ed8';
 badge.textContent = 'Why Weekly Matters';
 text.innerHTML = 'Spotting the $500K Gap Early: By Week 4, the Current Performer falls behind the dashed True North line. Automated n8n workflows give player-coach managers instant visibility without expensive BI software or manual spreadsheet audits.';
 }
-updateChartAndStats();
+updateUI();
 }
-document.getElementById('salesGoalSlider').addEventListener('input', function(e) {
-salesGoal = parseInt(e.target.value, 10);
-updateChartAndStats();
-});
-// Initial render sync
-updateChartAndStats();
+window.addEventListener('resize', drawGraph);
+updateUI();
