@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AIccelerate | Sales Velocity & Weekly True North</title>
+    <title>AIccelerate | 12-Week Sales Velocity & True North</title>
     <script src="https://tailwindcss.com"></script>
     <script src="https://jsdelivr.net"></script>
     <style>
@@ -20,7 +20,7 @@
 <body class="antialiased selection:bg-blue-100 selection:text-blue-900">
 
     <!-- Clean Minimal Navigation -->
-    <nav class="border-b border-slate-100 bg-white/90 backdrop-blur-sm sticky top-0 z-50">
+    <nav class="border-b border-slate-100 bg-white/95 backdrop-blur-sm sticky top-0 z-50">
         <div class="max-w-5xl mx-auto px-6 py-5 flex justify-between items-center">
             <a href="index.html" class="text-xl font-bold tracking-tight text-slate-900">
                 AI<span class="text-blue-600">ccelerate</span>
@@ -36,72 +36,75 @@
     </nav>
 
     <!-- Generous Whitespace Hero -->
-    <header class="max-w-4xl mx-auto px-6 pt-20 pb-16 text-center">
+    <header class="max-w-4xl mx-auto px-6 pt-16 pb-12 text-center">
         <p class="text-xs font-semibold tracking-widest text-blue-600 uppercase mb-4">
-            Automated Revenue Operations
+            12-Week Quarter Visibility
         </p>
         <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-slate-900 mb-6 leading-tight">
-            Self-Managing Sales Through a Weekly True North
+            Self-Managing Sales Against a Weekly True North
         </h1>
         <p class="text-lg text-slate-500 max-w-2xl mx-auto leading-relaxed">
-            Compare actual pipeline achieved against weekly KPI targets on a clear trajectory—giving every rep real-time visibility to course-correct before the quarter closes.
+            To hit <strong>$300K in quarterly closed sales</strong>, reps need <strong>$1M in qualified pipeline</strong> across 12 weeks. See how automated weekly tracking exposes gaps early—before the quarter is lost.
         </p>
     </header>
 
-    <!-- Interactive X/Y Graph Section -->
-    <main class="max-w-5xl mx-auto px-6 pb-24">
-        <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-8 md:p-12">
+    <!-- Interactive 12-Week X/Y Graph Section -->
+    <main class="max-w-5xl mx-auto px-6 pb-20">
+        <div class="bg-slate-50/70 border border-slate-200/80 rounded-2xl p-6 md:p-10">
             
             <!-- Dynamic Controls Bar -->
             <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 pb-8 mb-8 border-b border-slate-200/80">
                 <div>
-                    <h2 class="text-lg font-semibold text-slate-900">Pipeline Achieved vs. Weekly Target</h2>
-                    <p class="text-sm text-slate-500 mt-1">Select a scenario or adjust the weekly target to see how reps self-manage.</p>
+                    <h2 class="text-lg font-semibold text-slate-900">12-Week Pipeline Trajectory ($1M Target vs. $300K Sales Goal)</h2>
+                    <p class="text-sm text-slate-500 mt-1">Toggle views or adjust the quarterly sales target to watch the weekly True North respond.</p>
                 </div>
 
-                <!-- Rep Scenario Buttons -->
+                <!-- View Toggle Buttons -->
                 <div class="flex flex-wrap gap-2 bg-white p-1.5 rounded-xl border border-slate-200 shadow-sm">
-                    <button onclick="setScenario('recovery')" id="btn-recovery" class="scenario-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white">
-                        Mid-Quarter Recovery
+                    <button onclick="setView('both')" id="btn-both" class="view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white">
+                        Compare Both Reps
                     </button>
-                    <button onclick="setScenario('top')" id="btn-top" class="scenario-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">
-                        Top Performer
+                    <button onclick="setView('top')" id="btn-top" class="view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">
+                        Top Performer ($1M)
                     </button>
-                    <button onclick="setScenario('lagging')" id="btn-lagging" class="scenario-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">
-                        Early Slippage
+                    <button onclick="setView('current')" id="btn-current" class="view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900">
+                        Current Performer ($500K)
                     </button>
                 </div>
             </div>
 
             <!-- Interactive Target Slider + Live KPI Readout -->
-            <div class="grid md:grid-cols-3 gap-6 mb-10">
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
                 <div class="bg-white p-5 rounded-xl border border-slate-200/70">
                     <div class="flex justify-between items-center mb-2">
-                        <label for="targetSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Weekly True North</label>
-                        <span id="targetDisplay" class="text-sm font-bold text-blue-600">$50k / wk</span>
+                        <label for="salesGoalSlider" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Quarterly Sales Goal</label>
+                        <span id="salesGoalDisplay" class="text-sm font-bold text-blue-600">$300K Sales</span>
                     </div>
-                    <input type="range" id="targetSlider" min="25" max="100" step="5" value="50" class="w-full cursor-pointer">
+                    <input type="range" id="salesGoalSlider" min="150" max="600" step="30" value="300" class="w-full cursor-pointer">
                     <div class="flex justify-between text-[11px] text-slate-400 mt-1">
-                        <span>$25k</span>
-                        <span>$100k</span>
+                        <span>$150K Sales ($500K Pipe)</span>
+                        <span>$600K Sales ($2M Pipe)</span>
                     </div>
                 </div>
 
                 <div class="bg-white p-5 rounded-xl border border-slate-200/70 flex flex-col justify-center">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Week 8 Pipeline Achieved</span>
-                    <div class="flex items-baseline gap-3 mt-1">
-                        <span id="achievedTotal" class="text-2xl font-bold text-slate-900">$425k</span>
-                        <span id="varianceBadge" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">
-                            +$25k vs Target
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Required 12-Week Pipeline</span>
+                    <div class="flex items-baseline gap-2.5 mt-1">
+                        <span id="pipelineTargetDisplay" class="text-2xl font-bold text-slate-900">$1,000K</span>
+                        <span id="weeklyPaceDisplay" class="text-xs font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">
+                            ~$83.3K / wk
                         </span>
                     </div>
                 </div>
 
                 <div class="bg-white p-5 rounded-xl border border-slate-200/70 flex flex-col justify-center">
-                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rep Status</span>
-                    <span id="statusText" class="text-sm font-semibold text-slate-800 mt-1.5">
-                        Self-corrected in Week 5 • On Pace
-                    </span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Current Performer Variance</span>
+                    <div class="flex items-baseline gap-2.5 mt-1">
+                        <span id="gapDisplay" class="text-2xl font-bold text-amber-600">-$500K</span>
+                        <span id="projectedSalesDisplay" class="text-xs font-medium text-slate-500">
+                            (~$150K projected sales)
+                        </span>
+                    </div>
                 </div>
             </div>
 
@@ -113,112 +116,118 @@
             </div>
 
             <!-- Automated Rep Nudge Callout -->
-            <div id="nudgeBox" class="mt-8 bg-white border border-slate-200 rounded-xl p-5 flex items-start gap-4 transition-all">
-                <span id="nudgeTag" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 whitespace-nowrap mt-0.5">
-                    Automated Digest
+            <div class="mt-6 bg-white border border-slate-200 rounded-xl p-5 flex items-start gap-4">
+                <span id="insightBadge" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 whitespace-nowrap mt-0.5">
+                    Why Weekly Matters
                 </span>
-                <p id="nudgeMessage" class="text-sm text-slate-600 leading-relaxed">
-                    <strong class="text-slate-900">How it works:</strong> In Week 4, pipeline dipped below the dashed True North line. Instead of waiting for a monthly review, n8n flagged the gap in Slack and surfaced 4 stalled accounts—allowing the rep to recover pace by Week 6.
+                <p id="insightText" class="text-sm text-slate-600 leading-relaxed">
+                    <strong class="text-slate-900">Spotting the $500K Gap Early:</strong> By Week 4, the Current Performer falls behind the dashed True North line. Without automated weekly tracking, leadership only sees the $150K revenue miss at Week 12—when it is too late to recover.
                 </p>
             </div>
         </div>
     </main>
 
-    <!-- Simple 3-Column Value Grid with Open Spacing -->
-    <section class="max-w-5xl mx-auto px-6 pb-28">
-        <div class="grid md:grid-cols-3 gap-12">
-            <div>
-                <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-3">01 / Clarity</div>
-                <h3 class="text-lg font-semibold text-slate-900 mb-2">Known Weekly KPIs</h3>
+    <!-- Why Sales Managers Can't Do This Manually (The 3 Realities) -->
+    <section class="max-w-5xl mx-auto px-6 pb-24">
+        <div class="max-w-2xl mb-12">
+            <p class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-2">The Management Bottleneck</p>
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-900">Why Weekly KPI Tracking Rarely Happens Today</h2>
+            <p class="text-slate-500 text-sm md:text-base mt-3 leading-relaxed">
+                Frontline sales leaders know weekly visibility drives quota attainment—but three structural barriers stand in the way:
+            </p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-slate-50/70 border border-slate-200/70 p-7 rounded-2xl">
+                <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-3">01 / Tech Stack Gap</div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">No Expensive Enterprise BI</h3>
                 <p class="text-sm text-slate-500 leading-relaxed">
-                    Annual quotas are broken into transparent weekly pipeline milestones so every rep knows exactly what "good" looks like every Friday.
+                    Growing teams don't have six-figure RevOps platforms or dedicated analysts to build live pacing curves—leaving managers stuck with static Friday spreadsheets.
                 </p>
             </div>
-            <div>
-                <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-3">02 / Visibility</div>
-                <h3 class="text-lg font-semibold text-slate-900 mb-2">Live CRM Comparison</h3>
+            <div class="bg-slate-50/70 border border-slate-200/70 p-7 rounded-2xl">
+                <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-3">02 / Player-Coach Reality</div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">Carrying Their Own Sales Bag</h3>
                 <p class="text-sm text-slate-500 leading-relaxed">
-                    n8n workflows pull deal creation and stage movement directly from HubSpot, plotting real progress against target pace automatically.
+                    Most sales managers are still closing their own deals and managing key accounts, leaving zero bandwidth to manually audit every rep's weekly pipeline creation.
                 </p>
             </div>
-            <div>
-                <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-3">03 / Autonomy</div>
-                <h3 class="text-lg font-semibold text-slate-900 mb-2">Rep Self-Management</h3>
+            <div class="bg-slate-50/70 border border-slate-200/70 p-7 rounded-2xl">
+                <div class="text-xs font-bold text-blue-600 uppercase tracking-wider mb-3">03 / Solo Management Load</div>
+                <h3 class="text-lg font-semibold text-slate-900 mb-2">One Manager, Too Many Hours</h3>
                 <p class="text-sm text-slate-500 leading-relaxed">
-                    Automated variance nudges highlight lagging metrics early, empowering reps to adjust outreach activity without micromanagement.
+                    When one manager oversees the entire floor alone, manual coaching doesn't scale. Automated n8n workflows turn reps into self-managers against a clear weekly True North.
                 </p>
             </div>
         </div>
     </section>
 
     <!-- Minimal Footer -->
-    <footer class="border-t border-slate-100 py-12 text-center text-xs text-slate-400">
-        <p>&copy; 2026 AIccelerate. Practical Revenue & Customer Operations.</p>
-    </footer>
-
-    <!-- Dynamic JavaScript Logic -->
-    <script>
-        const ctx = document.getElementById('velocityChart').getContext('2d');
-        const weeks = ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8'];
-
-        const scenarios = {
-            recovery: {
-                achieved:,
-                status: 'Self-corrected in Week 5 • Ahead of Pace',
-                tag: 'Self-Correction',
-                tagClass: 'bg-blue-50 text-blue-700',
-                message: '<strong class="text-slate-900">Mid-Quarter Recovery:</strong> In Week 4, pipeline dipped $35k below True North. Automated Slack alerts surfaced 4 high-intent deals, allowing the rep to self-correct and finish $25k ahead.'
-            },
-            top: {
-                achieved:,
-                status: 'Consistent Outperformance • +24% vs Target',
-                tag: 'Expansion Ready',
 Use code with caution.
-tagClass: 'bg-emerald-50 text-emerald-700',
-message: 'Top Performer Pace: By consistently beating weekly pipeline targets, n8n automatically routes high-value inbound leads and flags upsell readiness.'
-},
-lagging: {
-achieved:,
-status: 'Action Required • Pipeline Gap Detected',
-tag: 'Early Coaching Alert',
-tagClass: 'bg-amber-50 text-amber-700',
-message: 'Early Intervention: Consistent weekly variance triggers a focused 15-minute pipeline review and AI-drafted re-engagement sequences before the quarter is lost.'
+© 2026 AIccelerate. Practical Revenue & Customer Operations.
+const ctx = document.getElementById('velocityChart').getContext('2d');
+const weeks = ['Wk 1', 'Wk 2', 'Wk 3', 'Wk 4', 'Wk 5', 'Wk 6', 'Wk 7', 'Wk 8', 'Wk 9', 'Wk 10', 'Wk 11', 'Wk 12'];
+// 12-week cumulative arrays ($K)
+const topPerformerData =;
+const currentPerformerData =;
+const closedSalesBenchmark =;
+let salesGoal = 300; // $300K quarterly sales goal -> $1,000K pipeline (3.33x coverage)
+let activeView = 'both';
+function buildTargetCurve(pipelineGoal) {
+return weeks.map((_, index) => Math.round((pipelineGoal / 12) * (index + 1)));
 }
-};
-let currentScenario = 'recovery';
-let weeklyTarget = 50;
-function getTargetArray(weeklyVal) {
-return weeks.map((_, i) => weeklyVal * (i + 1));
-}
-const chart = new Chart(ctx, {
+const velocityChart = new Chart(ctx, {
 type: 'line',
 data: {
 labels: weeks,
 datasets: [
 {
-label: 'Weekly Pipeline Target (True North)',
-data: getTargetArray(weeklyTarget),
-borderColor: '#94a3b8',
+label: 'Weekly True North Target ($1M Pipeline)',
+data: buildTargetCurve(1000),
+borderColor: '#64748b',
 backgroundColor: 'transparent',
 borderWidth: 2,
 borderDash:,
 pointRadius: 3,
-pointBackgroundColor: '#94a3b8',
+pointBackgroundColor: '#64748b',
 tension: 0
 },
 {
-label: 'Pipeline Achieved ($K)',
-data: scenarios[currentScenario].achieved,
-borderColor: '#2563eb',
-backgroundColor: 'rgba(37, 99, 235, 0.08)',
+label: 'Top Performer Pipeline ($1,000K)',
+data: topPerformerData,
+borderColor: '#10b981',
+backgroundColor: 'rgba(16, 185, 129, 0.08)',
 borderWidth: 3,
-pointBackgroundColor: '#2563eb',
+pointBackgroundColor: '#10b981',
 pointBorderColor: '#ffffff',
 pointBorderWidth: 2,
-pointRadius: 5,
-pointHoverRadius: 7,
+pointRadius: 4,
+fill: false,
+tension: 0.25
+},
+{
+label: 'Current Performer Pipeline ($500K)',
+data: currentPerformerData,
+borderColor: '#f59e0b',
+backgroundColor: 'rgba(245, 158, 11, 0.10)',
+borderWidth: 3,
+pointBackgroundColor: '#f59e0b',
+pointBorderColor: '#ffffff',
+pointBorderWidth: 2,
+pointRadius: 4,
 fill: true,
 tension: 0.25
+},
+{
+label: 'Closed-Won Sales Target ($300K)',
+data: closedSalesBenchmark,
+borderColor: '#2563eb',
+backgroundColor: 'transparent',
+borderWidth: 2,
+pointRadius: 3,
+pointBackgroundColor: '#2563eb',
+fill: false,
+tension: 0.2
 }
 ]
 },
@@ -232,11 +241,11 @@ intersect: false
 plugins: {
 legend: {
 position: 'top',
-align: 'end',
+align: 'start',
 labels: {
 usePointStyle: true,
 boxWidth: 8,
-color: '#475569',
+color: '#334155',
 font: { size: 12, weight: '500' }
 }
 },
@@ -248,7 +257,7 @@ padding: 12,
 cornerRadius: 8,
 callbacks: {
 label: function(context) {
-return context.dataset.label + ': $' + context.parsed.y + 'k';
+return context.dataset.label + ': $' + context.parsed.y.toLocaleString() + 'K';
 }
 }
 }
@@ -257,7 +266,7 @@ scales: {
 x: {
 title: {
 display: true,
-text: 'Quarter Timeline (Weeks)',
+text: '12-Week Quarter Timeline',
 color: '#64748b',
 font: { size: 12, weight: '600' }
 },
@@ -268,53 +277,79 @@ y: {
 beginAtZero: true,
 title: {
 display: true,
-text: 'Cumulative Pipeline ($K)',
+text: 'Cumulative Value ($K)',
 color: '#64748b',
 font: { size: 12, weight: '600' }
 },
 grid: { color: '#f1f5f9' },
 ticks: {
 color: '#64748b',
-callback: function(value) { return '$' + value + 'k'; }
+callback: function(value) {
+return '$' + value + 'K';
+}
 }
 }
 }
 }
 });
-function updateDashboard() {
-const targetData = getTargetArray(weeklyTarget);
-const achievedData = scenarios[currentScenario].achieved;
-const finalTarget = targetData[targetData.length - 1];
-const finalAchieved = achievedData[achievedData.length - 1];
-const diff = finalAchieved - finalTarget;
-chart.data.datasets[0].data = targetData;
-chart.data.datasets[1].data = achievedData;
-chart.update();
-document.getElementById('targetDisplay').textContent = $${weeklyTarget}k / wk;
-document.getElementById('achievedTotal').textContent = $${finalAchieved}k;
-document.getElementById('statusText').textContent = scenarios[currentScenario].status;
-const badge = document.getElementById('varianceBadge');
-if (diff >= 0) {
-badge.textContent = +$${diff}k vs Target;
-badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700';
+function updateChartAndStats() {
+// Maintain 3.33x pipeline-to-sales ratio ($300K sales -> $1,000K pipeline)
+const requiredPipeline = Math.round((salesGoal / 300) * 1000);
+const weeklyPace = (requiredPipeline / 12).toFixed(1);
+const targetCurve = buildTargetCurve(requiredPipeline);
+const salesCurve = weeks.map((_, i) => Math.round((salesGoal / 12) * (i + 1)));
+// Update dataset values and labels
+velocityChart.data.datasets[0].data = targetCurve;
+velocityChart.data.datasets[0].label = Weekly True North Target ($${requiredPipeline.toLocaleString()}K Pipeline);
+velocityChart.data.datasets[3].data = salesCurve;
+velocityChart.data.datasets[3].label = Closed-Won Sales Target ($${salesGoal.toLocaleString()}K);
+// Toggle visibility based on active button
+velocityChart.data.datasets[1].hidden = (activeView === 'current');
+velocityChart.data.datasets[2].hidden = (activeView === 'top');
+velocityChart.update();
+// Update KPI cards
+document.getElementById('salesGoalDisplay').textContent = $${salesGoal.toLocaleString()}K Sales;
+document.getElementById('pipelineTargetDisplay').textContent = $${requiredPipeline.toLocaleString()}K;
+document.getElementById('weeklyPaceDisplay').textContent = ~$${weeklyPace}K / wk;
+const currentEnding = 500;
+const gap = currentEnding - requiredPipeline;
+const gapEl = document.getElementById('gapDisplay');
+if (gap >= 0) {
+gapEl.textContent = +$${gap.toLocaleString()}K;
+gapEl.className = 'text-2xl font-bold text-emerald-600';
 } else {
-badge.textContent = -$${Math.abs(diff)}k vs Target;
-badge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700';
+gapEl.textContent = -$${Math.abs(gap).toLocaleString()}K;
+gapEl.className = 'text-2xl font-bold text-amber-600';
 }
-const tag = document.getElementById('nudgeTag');
-tag.textContent = scenarios[currentScenario].tag;
-tag.className = px-2.5 py-1 rounded-md text-xs font-semibold whitespace-nowrap mt-0.5 ${scenarios[currentScenario].tagClass};
-document.getElementById('nudgeMessage').innerHTML = scenarios[currentScenario].message;
+const projectedSales = Math.round(currentEnding * 0.30);
+document.getElementById('projectedSalesDisplay').textContent = (~$${projectedSales}K projected sales at 30% win rate);
 }
-function setScenario(key) {
-currentScenario = key;
-document.querySelectorAll('.scenario-btn').forEach(btn => {
-btn.className = 'scenario-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
+function setView(view) {
+activeView = view;
+document.querySelectorAll('.view-btn').forEach(btn => {
+btn.className = 'view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:text-slate-900';
 });
-document.getElementById(btn-${key}).className = 'scenario-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white';
-updateDashboard();
+document.getElementById('btn-' + view).className = 'view-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-blue-600 text-white';
+const badge = document.getElementById('insightBadge');
+const text = document.getElementById('insightText');
+if (view === 'top') {
+badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 whitespace-nowrap mt-0.5';
+badge.textContent = 'Top Performer';
+text.innerHTML = 'Self-Managing to $1M Pipeline: With weekly True North visibility, top reps pace ~$83.3K/week in new qualified pipeline—reliably converting 30% into $300K in closed-won revenue without manager hand-holding.';
+} else if (view === 'current') {
+badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 whitespace-nowrap mt-0.5';
+badge.textContent = 'Current Performer';
+text.innerHTML = 'The Hidden $500K Pipeline Deficit: Finishing at $500K pipeline instead of $1M cuts closed revenue in half ($150K vs. $300K). Automated weekly Slack nudges flag this gap in Week 3 instead of Week 12.';
+} else {
+badge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 whitespace-nowrap mt-0.5';
+badge.textContent = 'Why Weekly Matters';
+text.innerHTML = 'Spotting the $500K Gap Early: By Week 4, the Current Performer falls behind the dashed True North line. Automated n8n workflows give player-coach managers instant visibility without expensive BI software or manual spreadsheet audits.';
 }
-document.getElementById('targetSlider').addEventListener('input', function(e) {
-weeklyTarget = parseInt(e.target.value, 10);
-updateDashboard();
+updateChartAndStats();
+}
+document.getElementById('salesGoalSlider').addEventListener('input', function(e) {
+salesGoal = parseInt(e.target.value, 10);
+updateChartAndStats();
 });
+// Initial render sync
+updateChartAndStats();
