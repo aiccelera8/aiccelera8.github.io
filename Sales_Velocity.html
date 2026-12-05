@@ -258,113 +258,194 @@
                     <div class="kpi-label">Required 12-Week Pipeline</div>
                     <div class="kpi-value-row">
                         <span id="pipelineTargetDisplay" class="kpi-big">$1,000K</span>
-Use code with caution.
-~$83.3K / wk
+ <span id="weeklyPaceDisplay" class="badge-blue">~$83.3K / wk</span>
+                    </div>
+                </div>
 
-Current Performer Variance
+                <div class="kpi-card">
+                    <div class="kpi-label">Current Performer Variance</div>
+                    <div class="kpi-value-row">
+                        <span id="gapDisplay" class="kpi-amber">-$500K</span>
+                        <span id="projectedSalesDisplay" class="kpi-sub">(~$150K projected sales)</span>
+                    </div>
+                </div>
+            </div>
 
--$500K
-(~$150K projected sales)
+            <div class="chart-card">
+                <div class="legend-row">
+                    <div class="legend-item"><span class="swatch-dashed"></span> Weekly True North Target</div>
+                    <div class="legend-item"><span class="swatch" style="background:#10b981;"></span> Top Performer ($1,000K Pipe)</div>
+                    <div class="legend-item"><span class="swatch" style="background:#f59e0b;"></span> Current Performer ($500K Pipe)</div>
+                    <div class="legend-item"><span class="swatch" style="background:#2563eb;"></span> Closed-Won Sales Target ($300K)</div>
+                </div>
+                <div class="svg-wrap">
+                    <svg id="velocitySvg" viewBox="0 0 880 340">
+                        <line x1="70" y1="280" x2="850" y2="280" stroke="#e2e8f0" stroke-width="1" />
+                        <line x1="70" y1="215" x2="850" y2="215" stroke="#f1f5f9" stroke-width="1" />
+                        <line x1="70" y1="150" x2="850" y2="150" stroke="#f1f5f9" stroke-width="1" />
+                        <line x1="70" y1="85" x2="850" y2="85" stroke="#f1f5f9" stroke-width="1" />
+                        <line x1="70" y1="20" x2="850" y2="20" stroke="#f1f5f9" stroke-width="1" />
 
+                        <text id="yLabel0" x="60" y="284" text-anchor="end" font-size="11" fill="#64748b">$0K</text>
+                        <text id="yLabel1" x="60" y="219" text-anchor="end" font-size="11" fill="#64748b">$250K</text>
+                        <text id="yLabel2" x="60" y="154" text-anchor="end" font-size="11" fill="#64748b">$500K</text>
+                        <text id="yLabel3" x="60" y="89" text-anchor="end" font-size="11" fill="#64748b">$750K</text>
+                        <text id="yLabel4" x="60" y="24" text-anchor="end" font-size="11" fill="#64748b">$1,000K</text>
 
- Weekly True North Target
- Top Performer ($1,000K Pipe)
- Current Performer ($500K Pipe)
- Closed-Won Sales Target ($300K)
+                        <text x="70" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 1</text>
+                        <text x="141" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 2</text>
+                        <text x="212" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 3</text>
+                        <text x="283" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 4</text>
+                        <text x="354" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 5</text>
+                        <text x="425" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 6</text>
+                        <text x="495" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 7</text>
+                        <text x="566" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 8</text>
+                        <text x="637" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 9</text>
+                        <text x="708" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 10</text>
+                        <text x="779" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 11</text>
+                        <text x="850" y="305" text-anchor="middle" font-size="11" fill="#64748b">Wk 12</text>
 
+                        <polyline id="lineTrueNorth" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="6,6" points="70,258 141,237 212,215 283,193 354,172 425,150 495,128 566,107 637,85 708,63 779,42 850,20" />
+                        <polyline id="lineSalesTarget" fill="none" stroke="#2563eb" stroke-width="2.5" points="70,273 141,267 212,260 283,254 354,247 425,241 495,234 566,228 637,221 708,215 779,208 850,202" />
+                        <polyline id="lineTop" fill="none" stroke="#10b981" stroke-width="3" points="70,258 141,234 212,212 283,190 354,168 425,145 495,124 566,102 637,81 708,60 779,40 850,20" />
+                        <polyline id="lineCurrent" fill="none" stroke="#f59e0b" stroke-width="3" points="70,260 141,244 212,229 283,218 354,207 425,198 495,190 566,181 637,173 708,166 779,158 850,150" />
+                    </svg>
+                </div>
+            </div>
 
-Why Weekly Matters
-By Week 4, the Current Performer falls behind the dashed True North line. Automated n8n workflows give player-coach managers instant visibility without expensive BI software or manual spreadsheet audits.
-The Management Bottleneck
-Why Weekly KPI Tracking Rarely Happens Today
-Frontline sales leaders know weekly visibility drives quota attainment—but three structural barriers stand in the way:
-01 / Tech Stack Gap
-No Expensive Enterprise BI
-Growing teams don't have six-figure RevOps platforms or dedicated analysts to build live pacing curves—leaving managers stuck with static Friday spreadsheets.
-02 / Player-Coach Reality
-Carrying Their Own Sales Bag
-Most sales managers are still closing their own deals and managing key accounts, leaving zero bandwidth to manually audit every rep's weekly pipeline creation.
-03 / Solo Management Load
-One Manager, Too Many Hours
-When one manager oversees the entire floor alone, manual coaching doesn't scale. Automated n8n workflows turn reps into self-managers against a clear weekly True North.
-© 2026 AIccelerate. Practical Revenue & Customer Operations.
-var salesGoal = 300;
-var activeView = 'both';
-function buildPoints(val1, val2, val3, val4, val5, val6, val7, val8, val9, val10, val11, val12, maxY) {
-var xs = '70,141,212,283,354,425,495,566,637,708,779,850'.split(',');
-var vs = (val1 + ',' + val2 + ',' + val3 + ',' + val4 + ',' + val5 + ',' + val6 + ',' + val7 + ',' + val8 + ',' + val9 + ',' + val10 + ',' + val11 + ',' + val12).split(',');
-var out = '';
-for (var i = 0; i < 12; i++) {
-var v = parseFloat(vs.at(i));
-var y = Math.round(280 - (v / maxY) * 260);
-out += xs.at(i) + ',' + y + ' ';
-}
-return out.trim();
-}
-function updateChart() {
-var reqPipe = Math.round((salesGoal / 300) * 1000);
-var maxY = Math.max(reqPipe, 1000);
-maxY = Math.ceil(maxY / 250) * 250;
-document.getElementById('yLabel1').textContent = '$' + Math.round(maxY * 0.25) + 'K';
-document.getElementById('yLabel2').textContent = '$' + Math.round(maxY * 0.50) + 'K';
-document.getElementById('yLabel3').textContent = '$' + Math.round(maxY * 0.75) + 'K';
-document.getElementById('yLabel4').textContent = '$' + maxY.toLocaleString() + 'K';
-var pStep = reqPipe / 12;
-var tnPts = buildPoints(pStep1, pStep2, pStep3, pStep4, pStep5, pStep6, pStep7, pStep8, pStep9, pStep10, pStep11, pStep12, maxY);
-document.getElementById('lineTrueNorth').setAttribute('points', tnPts);
-var sStep = salesGoal / 12;
-var stPts = buildPoints(sStep1, sStep2, sStep3, sStep4, sStep5, sStep6, sStep7, sStep8, sStep9, sStep10, sStep11, sStep12, maxY);
-document.getElementById('lineSalesTarget').setAttribute('points', stPts);
-var topPts = buildPoints(85, 175, 260, 345, 430, 520, 600, 685, 765, 845, 925, 1000, maxY);
-document.getElementById('lineTop').setAttribute('points', topPts);
-var curPts = buildPoints(75, 140, 195, 240, 280, 315, 345, 380, 410, 440, 470, 500, maxY);
-document.getElementById('lineCurrent').setAttribute('points', curPts);
-document.getElementById('lineTop').style.display = (activeView === 'current') ? 'none' : 'inline';
-document.getElementById('lineCurrent').style.display = (activeView === 'top') ? 'none' : 'inline';
-var weeklyPace = (reqPipe / 12).toFixed(1);
-document.getElementById('salesGoalDisplay').textContent = '$' + salesGoal.toLocaleString() + 'K Sales';
-document.getElementById('pipelineTargetDisplay').textContent = '$' + reqPipe.toLocaleString() + 'K';
-document.getElementById('weeklyPaceDisplay').textContent = '~$' + weeklyPace + 'K / wk';
-var gap = 500 - reqPipe;
-var gapEl = document.getElementById('gapDisplay');
-if (gap >= 0) {
-gapEl.textContent = '+$' + gap.toLocaleString() + 'K';
-gapEl.className = 'kpi-emerald';
-} else {
-gapEl.textContent = '-$' + Math.abs(gap).toLocaleString() + 'K';
-gapEl.className = 'kpi-amber';
-}
-}
-function onSliderChange(val) {
-salesGoal = parseInt(val, 10);
-updateChart();
-}
-function setView(view) {
-activeView = view;
-document.getElementById('btn-both').className = (view === 'both') ? 'view-btn active' : 'view-btn';
-document.getElementById('btn-top').className = (view === 'top') ? 'view-btn active' : 'view-btn';
-document.getElementById('btn-current').className = (view === 'current') ? 'view-btn active' : 'view-btn';
-var badge = document.getElementById('insightBadge');
-var text = document.getElementById('insightText');
-if (view === 'top') {
-badge.style.background = '#ecfdf5';
-badge.style.color = '#047857';
-badge.textContent = 'Top Performer';
-text.innerHTML = 'Self-Managing to $1M Pipeline: With weekly True North visibility, top reps pace ~$83.3K/week in new qualified pipeline—reliably converting 30% into $300K in closed-won revenue without manager hand-holding.';
-} else if (view === 'current') {
-badge.style.background = '#fffbeb';
-badge.style.color = '#b45309';
-badge.textContent = 'Current Performer';
-text.innerHTML = 'The Hidden $500K Pipeline Deficit: Finishing at $500K pipeline instead of $1M cuts closed revenue in half ($150K vs. $300K). Automated weekly Slack nudges flag this gap in Week 3 instead of Week 12.';
-} else {
-badge.style.background = '#eff6ff';
-badge.style.color = '#1d4ed8';
-badge.textContent = 'Why Weekly Matters';
-text.innerHTML = 'Spotting the $500K Gap Early: By Week 4, the Current Performer falls behind the dashed True North line. Automated n8n workflows give player-coach managers instant visibility without expensive BI software or manual spreadsheet audits.';
-}
-updateChart();
-}
-updateChart();
-</script>
+            <div class="insight-box">
+                <span id="insightBadge" class="insight-tag">Why Weekly Matters</span>
+                <p id="insightText">
+                    <strong>Spotting the $500K Gap Early:</strong> By Week 4, the Current Performer falls behind the dashed True North line. Automated n8n workflows give player-coach managers instant visibility without expensive BI software or manual spreadsheet audits.
+                </p>
+            </div>
+        </div>
+    </main>
+    <section class="bottleneck-section">
+        <div class="bottleneck-header">
+            <div class="eyebrow">The Management Bottleneck</div>
+            <h2>Why Weekly KPI Tracking Rarely Happens Today</h2>
+            <p>Frontline sales leaders know weekly visibility drives quota attainment—but three structural barriers stand in the way:</p>
+        </div>
+        <div class="pillars-grid">
+            <div class="pillar-card">
+                <div class="pillar-num">01 / Tech Stack Gap</div>
+                <h3>No Expensive Enterprise BI</h3>
+                <p>Growing teams don't have six-figure RevOps platforms or dedicated analysts to build live pacing curves—leaving managers stuck with static Friday spreadsheets.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-num">02 / Player-Coach Reality</div>
+                <h3>Carrying Their Own Sales Bag</h3>
+                <p>Most sales managers are still closing their own deals and managing key accounts, leaving zero bandwidth to manually audit every rep's weekly pipeline creation.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-num">03 / Solo Management Load</div>
+                <h3>One Manager, Too Many Hours</h3>
+                <p>When one manager oversees the entire floor alone, manual coaching doesn't scale. Automated n8n workflows turn reps into self-managers against a clear weekly True North.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 AIccelerate. Practical Revenue & Customer Operations.</p>
+    </footer>
+
+    <script>
+        var salesGoal = 300;
+        var activeView = 'both';
+
+        function buildPoints(val1, val2, val3, val4, val5, val6, val7, val8, val9, val10, val11, val12, maxY) {
+            var xs = '70,141,212,283,354,425,495,566,637,708,779,850'.split(',');
+            var vs = (val1 + ',' + val2 + ',' + val3 + ',' + val4 + ',' + val5 + ',' + val6 + ',' + val7 + ',' + val8 + ',' + val9 + ',' + val10 + ',' + val11 + ',' + val12).split(',');
+            var out = '';
+            for (var i = 0; i < 12; i++) {
+                var v = parseFloat(vs.at(i));
+                var y = Math.round(280 - (v / maxY) * 260);
+                out += xs.at(i) + ',' + y + ' ';
+            }
+            return out.trim();
+        }
+
+        function updateChart() {
+            var reqPipe = Math.round((salesGoal / 300) * 1000);
+            var maxY = Math.max(reqPipe, 1000);
+            maxY = Math.ceil(maxY / 250) * 250;
+
+            document.getElementById('yLabel1').textContent = '$' + Math.round(maxY * 0.25) + 'K';
+            document.getElementById('yLabel2').textContent = '$' + Math.round(maxY * 0.50) + 'K';
+            document.getElementById('yLabel3').textContent = '$' + Math.round(maxY * 0.75) + 'K';
+            document.getElementById('yLabel4').textContent = '$' + maxY.toLocaleString() + 'K';
+
+            var pStep = reqPipe / 12;
+            var tnPts = buildPoints(pStep*1, pStep*2, pStep*3, pStep*4, pStep*5, pStep*6, pStep*7, pStep*8, pStep*9, pStep*10, pStep*11, pStep*12, maxY);
+            document.getElementById('lineTrueNorth').setAttribute('points', tnPts);
+
+            var sStep = salesGoal / 12;
+            var stPts = buildPoints(sStep*1, sStep*2, sStep*3, sStep*4, sStep*5, sStep*6, sStep*7, sStep*8, sStep*9, sStep*10, sStep*11, sStep*12, maxY);
+            document.getElementById('lineSalesTarget').setAttribute('points', stPts);
+
+            var topPts = buildPoints(85, 175, 260, 345, 430, 520, 600, 685, 765, 845, 925, 1000, maxY);
+            document.getElementById('lineTop').setAttribute('points', topPts);
+
+            var curPts = buildPoints(75, 140, 195, 240, 280, 315, 345, 380, 410, 440, 470, 500, maxY);
+            document.getElementById('lineCurrent').setAttribute('points', curPts);
+
+            document.getElementById('lineTop').style.display = (activeView === 'current') ? 'none' : 'inline';
+            document.getElementById('lineCurrent').style.display = (activeView === 'top') ? 'none' : 'inline';
+
+            var weeklyPace = (reqPipe / 12).toFixed(1);
+            document.getElementById('salesGoalDisplay').textContent = '$' + salesGoal.toLocaleString() + 'K Sales';
+            document.getElementById('pipelineTargetDisplay').textContent = '$' + reqPipe.toLocaleString() + 'K';
+            document.getElementById('weeklyPaceDisplay').textContent = '~$' + weeklyPace + 'K / wk';
+
+            var gap = 500 - reqPipe;
+            var gapEl = document.getElementById('gapDisplay');
+            if (gap >= 0) {
+                gapEl.textContent = '+$' + gap.toLocaleString() + 'K';
+                gapEl.className = 'kpi-emerald';
+            } else {
+                gapEl.textContent = '-$' + Math.abs(gap).toLocaleString() + 'K';
+                gapEl.className = 'kpi-amber';
+            }
+        }
+
+        function onSliderChange(val) {
+            salesGoal = parseInt(val, 10);
+            updateChart();
+        }
+
+        function setView(view) {
+            activeView = view;
+            document.getElementById('btn-both').className = (view === 'both') ? 'view-btn active' : 'view-btn';
+            document.getElementById('btn-top').className = (view === 'top') ? 'view-btn active' : 'view-btn';
+            document.getElementById('btn-current').className = (view === 'current') ? 'view-btn active' : 'view-btn';
+
+            var badge = document.getElementById('insightBadge');
+            var text = document.getElementById('insightText');
+
+            if (view === 'top') {
+                badge.style.background = '#ecfdf5';
+                badge.style.color = '#047857';
+                badge.textContent = 'Top Performer';
+                text.innerHTML = '<strong>Self-Managing to $1M Pipeline:</strong> With weekly True North visibility, top reps pace ~$83.3K/week in new qualified pipeline—reliably converting 30% into $300K in closed-won revenue without manager hand-holding.';
+            } else if (view === 'current') {
+                badge.style.background = '#fffbeb';
+                badge.style.color = '#b45309';
+                badge.textContent = 'Current Performer';
+                text.innerHTML = '<strong>The Hidden $500K Pipeline Deficit:</strong> Finishing at $500K pipeline instead of $1M cuts closed revenue in half ($150K vs. $300K). Automated weekly Slack nudges flag this gap in Week 3 instead of Week 12.';
+            } else {
+                badge.style.background = '#eff6ff';
+                badge.style.color = '#1d4ed8';
+                badge.textContent = 'Why Weekly Matters';
+                text.innerHTML = '<strong>Spotting the $500K Gap Early:</strong> By Week 4, the Current Performer falls behind the dashed True North line. Automated n8n workflows give player-coach managers instant visibility without expensive BI software or manual spreadsheet audits.';
+            }
+
+            updateChart();
+        }
+
+        updateChart();
+    </script>
 </body>
 </html>
+
+C
